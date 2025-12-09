@@ -94,6 +94,9 @@ class PersonResult(BaseModel):
     rhat_worker_id: str | None = Field(None, description="Red Hat worker ID")
     rhat_building_code: str | None = Field(None, description="Red Hat building code")
     rhat_office_location: str | None = Field(None, description="Red Hat office location")
+    # Additional POSIX/Unix attributes
+    description: str | None = Field(None, description="Account description")
+    gecos: str | None = Field(None, description="GECOS field (full name)")
 
 
 @mcp.tool()

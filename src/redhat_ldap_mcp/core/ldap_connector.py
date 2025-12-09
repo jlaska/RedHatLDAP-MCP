@@ -331,7 +331,7 @@ class LDAPConnector:
                     paged_cookie=cookie,
                 )
 
-                if not success:
+                if not success and connection.result["result"] != 0:
                     logger.error(f"Search failed: {connection.result}")
                     raise LDAPException(f"Search failed: {connection.result}")
 
