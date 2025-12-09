@@ -141,7 +141,7 @@ class PeopleSearchTool:
             search_filter = f"(mail={identifier})"
         elif "=" in identifier and "," in identifier:
             # Looks like a DN, search by exact DN
-            search_filter = "(objectClass=person)"
+            search_filter = "(objectClass=*)"
             search_base = identifier
         else:
             # Assume it's a uid
@@ -158,7 +158,7 @@ class PeopleSearchTool:
             results = self.connector.search(
                 search_base=search_base,
                 search_filter=search_filter,
-                attributes=["*"],  # Get all attributes
+                attributes=["*", "description", "gecos"],  # Get all attributes plus explicit ones
                 size_limit=1,
             )
 
@@ -237,7 +237,7 @@ class PeopleSearchTool:
                 test_results = self.connector.search(
                     search_base=f"{container},{base_dn}",
                     search_filter="(objectClass=*)",
-                    attributes=["dn"],
+                    attributes=["objectClass"],
                     size_limit=1,
                 )
                 if test_results:
@@ -262,6 +262,7 @@ class PeopleSearchTool:
         """
         dn = entry.get("dn", "")
         attrs = entry.get("attributes", {})
+
 
         # Extract uid from DN if not in attributes
         uid = attrs.get("uid")
@@ -310,6 +311,8 @@ class PeopleSearchTool:
             "rhat_worker_id": self._format_value(attrs.get("rhatWorkerId")),
             "rhat_building_code": attrs.get("rhatBuildingCode"),
             "rhat_office_location": attrs.get("rhatOfficeLocation"),
+            "description": attrs.get("description"),
+            "gecos": attrs.get("gecos"),
         }
 
         # Clean up None values and empty strings
